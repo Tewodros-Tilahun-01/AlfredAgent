@@ -1,0 +1,49 @@
+import yaml
+import os
+from dotenv import load_dotenv
+from smolagents import GradioUI, CodeAgent, LiteLLMModel
+
+# Load environment variables
+load_dotenv()
+
+# Get current directory path
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+
+from tools.web_search import DuckDuckGoSearchTool as WebSearch
+from tools.visit_webpage import VisitWebpageTool as VisitWebpage
+from tools.suggest_menu import SimpleTool as SuggestMenu
+from tools.catering_service_tool import SimpleTool as CateringServiceTool
+from tools.superhero_party_theme_generator import SuperheroPartyThemeTool as SuperheroPartyThemeGenerator
+from tools.final_answer import FinalAnswerTool as FinalAnswer
+
+
+
+model = LiteLLMModel(
+    model_id='free/deepseek-v4-flash-0731',
+    api_base='https://api.apinex.bond/v1',
+    api_key=os.getenv('APINEX_API_KEY', 'your-api-key-here'),
+)
+
+web_search = WebSearch()
+visit_webpage = VisitWebpage()
+suggest_menu = SuggestMenu()
+catering_service_tool = CateringServiceTool()
+superhero_party_theme_generator = SuperheroPartyThemeGenerator()
+final_answer = FinalAnswer()
+
+
+
+
+agent = CodeAgent(
+    model=model,
+    tools=[web_search, visit_webpage, suggest_menu, catering_service_tool, superhero_party_theme_generator],
+    managed_agents=[],
+    max_steps=10,
+    verbosity_level=2,
+    planning_interval=None,
+    name=None,
+    description=None,
+    
+)
+if __name__ == "__main__":
+    GradioUI(agent).launch()

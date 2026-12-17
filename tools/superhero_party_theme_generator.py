@@ -12,7 +12,8 @@ class SuperheroPartyThemeTool(Tool):
         },
         "favorite_superhero": {
             "type": "string",
-            "description": "Favorite superhero or 'any' for general superhero theme"
+            "description": "Favorite superhero or 'any' for general superhero theme",
+            "nullable": True
         }
     }
     output_type = "string"
