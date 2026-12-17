@@ -6,6 +6,21 @@ from smolagents import GradioUI, CodeAgent, LiteLLMModel
 # Load environment variables
 load_dotenv()
 
+# Langfuse + OpenTelemetry instrumentation (following tutorial approach)
+from langfuse import get_client
+from openinference.instrumentation.smolagents import SmolagentsInstrumentor
+
+# Verify Langfuse connection
+langfuse = get_client()
+if langfuse.auth_check():
+    print("✓ Langfuse client is authenticated and ready!")
+else:
+    print("✗ Langfuse authentication failed. Check your credentials in .env")
+
+# Automatically instrument smolagents - logs everything to Langfuse!
+SmolagentsInstrumentor().instrument()
+print("✓ OpenTelemetry instrumentation active - all agent activity will be logged to Langfuse")
+
 # Get current directory path
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 

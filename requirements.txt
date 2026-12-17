@@ -1,16 +1,24 @@
+# OpenTelemetry + Instrumentation
 opentelemetry-sdk
 opentelemetry-exporter-otlp
 openinference-instrumentation-smolagents
+
+# Observability Platform
 langfuse
+
+# Agent Framework
 smolagents
+litellm
+
+# Tools
 duckduckgo-search
 requests
 beautifulsoup4
-pyyaml
-litellm
-python-dotenv
-gradio
-requests
-duckduckgo_search
-smolagents
 markdownify
+
+# UI
+gradio
+
+# Config
+pyyaml
+python-dotenv
