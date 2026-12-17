@@ -32,37 +32,40 @@ class SimpleTool(Tool):
         Returns:
             Suggested menu as a string
         """
-        menu = f"Menu Suggestions for {theme.title()} Party ({num_guests} guests)\n"
-        menu += f"Dietary Considerations: {dietary_restrictions}\n\n"
+        theme_lower = theme.lower()
+        is_veggie = "vegetarian" in dietary_restrictions.lower()
         
-        # Base suggestions
-        menu += "Main Dishes:\n"
-        if "vegetarian" in dietary_restrictions.lower():
-            menu += "- Veggie pizza slices\n"
-            menu += "- Pasta primavera\n"
-            menu += "- Vegetable wraps\n"
+        # Batman/Gotham themed
+        if "batman" in theme_lower or "gotham" in theme_lower:
+            mains = "'Dark Knight' Sliders, 'Batcave BBQ' Wings, 'Wayne Manor' Wellingtons" if not is_veggie else "'Bat Signal' Bean Sliders, 'Gotham Garden' Veggie Wraps, 'Alfred's Secret' Mushroom Wellington"
+            sides = "'Bat Signal' Tapenade, 'Utility Belt' Potato Skins, 'Batmobile' Bean Dip"
+            desserts = "Bat Symbol Cake, 'Batcave' Lava Cakes, 'Two-Face' Cookies"
+            drinks = "'Bat Fuel' Black Lemonade, 'Gotham Fog' Smoothies, 'Penguin's Punch'"
+        
+        # Superhero themed
+        elif "superhero" in theme_lower or "hero" in theme_lower:
+            mains = "'Super Strength' Sliders, 'Power Punch' Chicken, 'Hero's Choice' Burgers" if not is_veggie else "'Super Power' Veggie Burgers, 'Hero's Shield' Falafel, 'Fortress of Spinach' Lasagna"
+            sides = "'Super Fuel' Energy Bites, 'Shield' Chips & Salsa, 'Lightning Bolts' Cheese Sticks"
+            desserts = "Superhero Logo Cookies, 'Power Up' Cake Pops, Hero Ice Cream"
+            drinks = "'Super Juice' Mix, 'Hero Fuel' Smoothies, 'Metropolis Punch'"
+        
+        # Generic party
         else:
-            menu += "- Mini pizzas (mixed toppings)\n"
-            menu += "- Chicken nuggets\n"
-            menu += "- Sandwiches (various)\n"
+            mains = "Mini pizzas, Chicken nuggets, Sandwiches" if not is_veggie else "Veggie pizzas, Pasta primavera, Vegetable wraps"
+            sides = "Fruit platter, Veggie sticks with dip, Chips & salsa"
+            desserts = f"{theme.title()} cake, Ice cream cups, Cookies"
+            drinks = "Juice boxes, Water bottles, Lemonade"
         
-        menu += "\nSides:\n"
-        menu += "- Fresh fruit platter\n"
-        menu += "- Vegetable sticks with dip\n"
-        menu += "- Chips and salsa\n"
+        servings = int(num_guests * 1.5)
+        budget_low = num_guests * 15
+        budget_high = num_guests * 25
         
-        menu += "\nDesserts:\n"
-        menu += f"- Themed birthday cake ({theme})\n"
-        menu += "- Ice cream cups\n"
-        menu += "- Cookies\n"
+        result = f"Menu for {theme.title()} Party ({num_guests} guests)\n"
+        result += f"Dietary: {dietary_restrictions}\n\n"
+        result += f"Mains: {mains}\n\n"
+        result += f"Sides: {sides}\n\n"
+        result += f"Desserts: {desserts}\n\n"
+        result += f"Drinks: {drinks}\n\n"
+        result += f"Servings needed: ~{servings} | Budget: ${budget_low}-${budget_high}"
         
-        menu += "\nBeverages:\n"
-        menu += "- Juice boxes\n"
-        menu += "- Water bottles\n"
-        menu += "- Lemonade\n"
-        
-        # Quantity estimates
-        servings = num_guests * 1.5  # Account for some extra
-        menu += f"\nEstimated quantities needed: Plan for approximately {int(servings)} servings\n"
-        
-        return menu
+        return result

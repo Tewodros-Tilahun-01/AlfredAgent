@@ -1,5 +1,4 @@
 from smolagents import Tool
-import random
 
 
 class SuperheroPartyThemeTool(Tool):
@@ -29,66 +28,47 @@ class SuperheroPartyThemeTool(Tool):
         Returns:
             Detailed superhero party theme suggestions
         """
-        theme = f"Superhero Party Theme Generator\n"
-        theme += f"Age Group: {age_group}\n"
-        theme += f"Featured Hero: {favorite_superhero.title()}\n\n"
+        hero_lower = favorite_superhero.lower()
         
-        # Color schemes based on hero
-        color_schemes = {
-            "spider-man": ["red", "blue", "black"],
-            "batman": ["black", "yellow", "gray"],
-            "superman": ["blue", "red", "yellow"],
-            "wonder woman": ["red", "blue", "gold"],
-            "hulk": ["green", "purple"],
-            "iron man": ["red", "gold"],
-            "any": ["red", "blue", "yellow", "silver"]
+        # Hero themes database
+        themes = {
+            "batman": ("🦇", "Black/Gold", "Bat Signal, Gotham skyline, bat balloons", 
+                      "Batcave scavenger hunt, villain chase, Bat Signal craft", "Bat Symbol cake"),
+            "superman": ("🦸", "Blue/Red/Yellow", "Superman logos, Metropolis skyline, phone booth", 
+                        "Super strength test, cape race, reporter interviews", "Superman 'S' cake"),
+            "wonder woman": ("⭐", "Red/Blue/Gold", "WW stars, golden lasso, shields", 
+                           "Lasso ring toss, warrior training, tiara craft", "WW shield cake"),
+            "joker": ("🃏", "Purple/Green", "Playing cards, 'Ha Ha' signs, carnival theme", 
+                     "Card games, face painting, magic tricks", "Joker face cake"),
+            "spider-man": ("🕷️", "Red/Blue", "Spider webs, NYC skyline, spider logos", 
+                          "Web obstacle course, villain catch, mask craft", "Spider web cake"),
         }
         
-        hero_key = favorite_superhero.lower() if favorite_superhero.lower() in color_schemes else "any"
-        colors = color_schemes[hero_key]
+        # Match hero
+        theme_data = None
+        for key in themes:
+            if key in hero_lower or hero_lower.replace("-", "") in key.replace("-", ""):
+                theme_data = themes[key]
+                hero_name = key.title()
+                break
         
-        theme += "🎨 COLOR SCHEME:\n"
-        theme += f"Primary colors: {', '.join(colors)}\n\n"
+        # Default generic theme
+        if not theme_data:
+            theme_data = ("🦸", "Red/Blue/Yellow", "Hero balloons, city skyline, 'POW!' signs", 
+                         "Training course, scavenger hunt, mask craft", "City skyline cake")
+            hero_name = favorite_superhero.title()
         
-        theme += "🎈 DECORATIONS:\n"
-        theme += "- Superhero balloons and banners\n"
-        theme += "- City skyline backdrop\n"
-        theme += "- 'POW!', 'BAM!', 'WHAM!' comic book signs\n"
-        theme += "- Superhero cutouts and posters\n"
-        theme += "- Lightning bolt and star decorations\n"
-        theme += f"- {favorite_superhero.title()} themed tableware\n\n"
+        emoji, colors, decor, activities, cake = theme_data
         
-        theme += "🎮 ACTIVITIES:\n"
-        theme += "- Superhero training course (obstacle course)\n"
-        theme += "- 'Save the City' scavenger hunt\n"
-        theme += "- Design your own superhero mask craft\n"
-        theme += "- Superhero trivia quiz\n"
-        theme += "- 'Pin the emblem on the hero' game\n"
-        theme += "- Photo booth with superhero props\n\n"
+        # Build compact output
+        result = f"{emoji} {hero_name.upper()} PARTY ({age_group})\n\n"
+        result += f"Colors: {colors}\n\n"
+        result += f"Decorations: {decor}\n\n"
+        result += f"Activities: {activities}\n\n"
+        result += f"Cake: {cake}\n\n"
+        result += "Party Favors: Masks, capes, stickers, mini figures, certificates"
         
-        theme += "👕 COSTUME IDEAS:\n"
-        theme += "- Capes and masks (provide as party favors)\n"
-        theme += f"- {favorite_superhero.title()} costumes\n"
-        theme += "- DIY superhero shirts\n"
-        theme += "- Superhero accessories (wristbands, belts)\n\n"
-        
-        theme += "🎁 PARTY FAVORS:\n"
-        theme += "- Mini superhero figures\n"
-        theme += "- Comic books\n"
-        theme += "- Superhero stickers\n"
-        theme += "- Masks and capes\n"
-        theme += "- 'Hero training certificate'\n\n"
-        
-        theme += "🎂 CAKE IDEAS:\n"
-        theme += f"- {favorite_superhero.title()} themed cake\n"
-        theme += "- City skyline cake\n"
-        theme += "- Comic book style cake with action words\n"
-        theme += "- Superhero emblem shaped cake\n\n"
-        
-        theme += "💡 SPECIAL TOUCHES:\n"
-        theme += "- Create 'superhero names' for each guest\n"
-        theme += "- Play superhero movie soundtracks\n"
-        theme += "- Set up a 'hero headquarters' photo area\n"
-        theme += "- Give out 'superhero awards' at the end\n"
-        
-        return theme
+        return result
+
+
+

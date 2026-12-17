@@ -19,9 +19,11 @@ from tools.final_answer import FinalAnswerTool as FinalAnswer
 
 
 model = LiteLLMModel(
-    model_id='free/deepseek-v4-flash-0731',
+    model_id='openai/free/deepseek-v4-flash-0731',
     api_base='https://api.apinex.bond/v1',
-    api_key=os.getenv('APINEX_API_KEY', 'your-api-key-here'),
+    api_key=os.getenv('APINEX_API_KEY', 'your-api-key'),
+    temperature=0.3,  # Lower temperature = more consistent formatting
+    max_tokens=800,  # Limit response length to avoid long strings
 )
 
 web_search = WebSearch()
@@ -34,6 +36,9 @@ final_answer = FinalAnswer()
 
 
 
+with open(os.path.join(CURRENT_DIR, "prompts.yaml"), 'r') as stream:
+    prompt_templates = yaml.safe_load(stream)
+
 agent = CodeAgent(
     model=model,
     tools=[web_search, visit_webpage, suggest_menu, catering_service_tool, superhero_party_theme_generator],
@@ -41,9 +46,9 @@ agent = CodeAgent(
     max_steps=10,
     verbosity_level=2,
     planning_interval=None,
-    name=None,
-    description=None,
-    
+    name="Alfred",
+    description="Expert party planning assistant",
+    prompt_templates=prompt_templates
 )
 if __name__ == "__main__":
     GradioUI(agent).launch()

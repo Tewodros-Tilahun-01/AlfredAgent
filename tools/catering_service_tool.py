@@ -32,66 +32,51 @@ class SimpleTool(Tool):
         Returns:
             List of suggested catering services
         """
-        result = f"Catering Service Recommendations for {location}\n"
-        result += f"Party Type: {party_type.title()}\n"
-        result += f"Budget: {budget.title()}\n\n"
+        location_lower = location.lower()
         
-        # Sample recommendations (in a real implementation, this would query a database or API)
-        services = []
-        
-        if budget.lower() == "low":
-            services = [
-                {
-                    "name": "Local Pizza Company",
-                    "specialty": "Pizza parties and casual catering",
-                    "price_range": "$10-15 per person",
-                    "contact": "Contact via local directory"
-                },
-                {
-                    "name": "Sandwich Delight Catering",
-                    "specialty": "Sandwich platters and simple buffets",
-                    "price_range": "$12-18 per person",
-                    "contact": "Search online for local options"
-                }
+        # Gotham/Batman locations
+        gotham_caterers = {
+            "low": [
+                ("Falcone's Family Kitchen", "Italian family-style", "$15-20", "⭐4.2"),
+                ("Iceberg Lounge Catering", "Cocktails & finger foods", "$18-25", "⭐4.0"),
+                ("Gotham Diner Service", "Classic American comfort", "$12-18", "⭐4.5")
+            ],
+            "medium": [
+                ("Wayne Enterprises Catering", "Corporate & sophisticated", "$30-45", "⭐4.8"),
+                ("Gotham Garden Club", "Organic themed menus", "$28-38", "⭐4.6"),
+                ("Maroni's Trattoria", "Upscale Italian", "$25-35", "⭐4.4")
+            ],
+            "high": [
+                ("Wayne Manor Private Chef", "White-glove service", "$80-120", "⭐5.0"),
+                ("Gotham Grand Hotel", "Luxury five-star", "$60-90", "⭐4.9"),
+                ("Vesper Martini Co.", "Molecular gastronomy", "$70-100", "⭐4.7")
             ]
-        elif budget.lower() == "medium":
-            services = [
-                {
-                    "name": "Party Perfect Catering",
-                    "specialty": "Full-service party catering",
-                    "price_range": "$20-30 per person",
-                    "contact": "Check local catering directories"
-                },
-                {
-                    "name": "Celebration Cuisine",
-                    "specialty": "Themed party menus",
-                    "price_range": "$25-35 per person",
-                    "contact": "Search online for local providers"
-                }
-            ]
-        else:  # high budget
-            services = [
-                {
-                    "name": "Elite Events Catering",
-                    "specialty": "Premium catering with custom menus",
-                    "price_range": "$40-60 per person",
-                    "contact": "Professional catering services"
-                },
-                {
-                    "name": "Gourmet Gatherings",
-                    "specialty": "Upscale party catering with servers",
-                    "price_range": "$50-75 per person",
-                    "contact": "High-end catering providers"
-                }
-            ]
+        }
         
-        for idx, service in enumerate(services, 1):
-            result += f"{idx}. {service['name']}\n"
-            result += f"   Specialty: {service['specialty']}\n"
-            result += f"   Price Range: {service['price_range']}\n"
-            result += f"   Contact: {service['contact']}\n\n"
+        # Regular locations
+        regular_caterers = {
+            "low": [
+                ("Local Pizza Company", "Pizza & casual", "$10-15", "⭐4.2"),
+                ("Sandwich Delight", "Platters & buffets", "$12-18", "⭐4.0")
+            ],
+            "medium": [
+                ("Party Perfect Catering", "Full-service parties", "$20-30", "⭐4.5"),
+                ("Celebration Cuisine", "Themed menus", "$25-35", "⭐4.3")
+            ],
+            "high": [
+                ("Elite Events Catering", "Premium custom menus", "$40-60", "⭐4.7"),
+                ("Gourmet Gatherings", "Upscale with servers", "$50-75", "⭐4.6")
+            ]
+        }
         
-        result += "Note: These are general recommendations. Please search online or consult local directories "
-        result += f"for specific catering services in {location}.\n"
+        # Check if Gotham-related
+        is_gotham = any(x in location_lower for x in ["gotham", "wayne", "arkham", "metropolis", "central city"])
+        caterers = gotham_caterers if is_gotham else regular_caterers
+        budget_key = budget.lower() if budget.lower() in caterers else "medium"
+        
+        result = f"Catering for {location} - {party_type.title()} ({budget.title()} budget)\n\n"
+        
+        for name, specialty, price, rating in caterers[budget_key]:
+            result += f"• {name} {rating}\n  {specialty} | {price}/person\n\n"
         
         return result
